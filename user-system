@@ -1,0 +1,87 @@
+import sqlite3
+
+def conectar():
+    return sqlite3.connect("usuarios.db")
+
+def salvar_usuario(nome, idade):
+    conn = conectar()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS usuarios (
+        nome TEXT,
+        idade INTEGER
+    )
+    """)
+    
+    cursor.execute("INSERT INTO usuarios VALUES (?, ?)", (nome, idade))
+    
+    conn.commit()
+    conn.close()
+
+def listar_usuarios():
+    conn = conectar()
+    cursor = conn.cursor()
+    
+    cursor.execute("SELECT * FROM usuarios")
+    dados = cursor.fetchall()
+    
+    conn.close()
+    return dados
+import tkinter as tk
+from database import salvar_usuario, listar_usuarios
+
+def cadastrar():
+    nome = entry_nome.get()
+    idade = entry_idade.get()
+
+    salvar_usuario(nome, idade)
+    label_status.config(text="Usuário cadastrado com sucesso!")
+
+def mostrar_usuarios():
+    usuarios = listar_usuarios()
+    lista.delete(0, tk.END)
+    for u in usuarios:
+        lista.insert(tk.END, f"{u[0]} - {u[1]} anos")
+
+app = tk.Tk()
+app.title("Sistema de Cadastro")
+
+tk.Label(app, text="Nome").pack()
+entry_nome = tk.Entry(app)
+entry_nome.pack()
+
+tk.Label(app, text="Idade").pack()
+entry_idade = tk.Entry(app)
+entry_idade.pack()
+
+tk.Button(app, text="Cadastrar", command=cadastrar).pack()
+tk.Button(app, text="Mostrar usuários", command=mostrar_usuarios).pack()
+
+lista = tk.Listbox(app)
+lista.pack()
+
+label_status = tk.Label(app, text="")
+label_status.pack()
+
+app.mainloop()
+# 👨‍💻 Sistema de Cadastro de Usuários
+
+## 🚀 Sobre
+Sistema em Python com interface gráfica para cadastrar e listar usuários.
+
+## 🛠 Tecnologias
+- Python
+- Tkinter
+- SQLite
+
+## 📌 Funcionalidades
+- Cadastro de usuários
+- Listagem de usuários
+- Banco de dados local
+
+## ▶️ Como rodar
+```bash
+python main.py
+tk
+sqlite3
